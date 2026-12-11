@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free browser-based PDF tools. Organise, convert, edit and compress PDF files locally.">
+  <title>PDF Toolkit | Your documents, under control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.4.1/dist/docx-preview.min.js"></script>
+  <script>window.docxPreview = window.docxPreview || window.docx;</script>
+  
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="PDF Toolkit home">
+    <span class="brand-mark">PDF</span><span class="brand-name">PDF <b>TOOLKIT</b><small>FREE ONLINE PDF TOOLS</small></span>
+  </a>
+  <nav class="top-nav" aria-label="Quick PDF tools">
+    <button class="nav-item quick-link" data-category="organise">ORGANIZE PDF</button>
+    <button class="nav-item quick-link" data-category="convert">CONVERT PDF</button>
+    <button class="nav-item quick-link" data-category="protect">PROTECT PDF</button>
+    <button class="nav-item quick-link" data-category="edit">EDIT PDF</button>
+    <button class="nav-item quick-link" data-view="home">ALL PDF TOOLS</button>
+  </nav>
+  <div class="top-actions"><span class="free-pill"><i></i> FREE · NO SIGN-UP</span></div>
+</header>
+<div class="mega-menu hidden" id="megaMenu" role="dialog" aria-label="All PDF tools">
+  <div class="mega-menu-inner" id="megaMenuInner"></div>
+</div>
+
+<main class="main">
+  <div id="dashboardView">
+    <section class="page-intro">
+      <div><span class="intro-kicker">SIMPLE TOOLS. BETTER DOCUMENTS.</span><h1>All the PDF tools you need.</h1><p>Merge, split, compress, convert and edit your documents — free and right in your browser.</p></div>
+      <label class="searchbox" id="toolbar"><span>⌕</span><input id="toolSearch" type="search" placeholder="Search all PDF tools..." aria-label="Search tools"></label>
+    </section>
+    <div id="toolSections"></div>
+    <section class="trust-strip"><span class="trust-icon">✓</span><div><strong>Your files stay yours.</strong><p>Files are processed in your browser wherever supported. No account or subscription required.</p></div><span class="trust-tag">FREE · PRIVATE</span></section>
+  </div>
+  <section class="workspace hidden" id="workspace">
+    <div class="workspace-head"><button class="back-link" id="backHome">← Back to All PDF Tools</button><span class="eyebrow">DOCUMENT WORKSPACE</span><h2 id="activeTitle">Merge PDF</h2><p id="activeDescription"></p></div>
+    <div class="work-card">
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose or drop files">
+        <div class="upload-icon">↑</div><h3>Drop your files here</h3><p>or <button class="text-button" id="browseBtn">browse files</button></p><small id="acceptedTypes">PDF files supported</small>
+        <input type="file" id="fileInput" hidden multiple>
+      </div>
+      <div id="fileList" class="file-list"></div>
+      <div id="toolOptions" class="tool-options"></div>
+      <div class="progress-wrap hidden" id="progressWrap"><div class="progress-label"><span id="progressText">Processing…</span><span id="progressPct">0%</span></div><div class="progress-track"><div id="progressBar"></div></div></div>
+      <div id="message" class="message hidden" role="status"></div>
+      <div class="work-actions"><button class="btn btn-light" id="resetBtn">Clear files</button><button class="btn btn-primary" id="runBtn" disabled>Process file <span>→</span></button></div>
+      <div id="downloadArea" class="download-area hidden"></div>
+    </div>
+    <p class="privacy-foot">Files are handled in your browser. Closing this tab clears the working session. Processing libraries are loaded from public CDNs.</p>
+  </section>
+
+  <footer><span class="footer-brand">pdf<span>toolkit</span></span><span>Free PDF tools for everyday work</span><span>NO ACCOUNT · NO SUBSCRIPTION</span></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
